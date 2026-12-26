@@ -673,11 +673,11 @@ std::vector<Page> Pages(bool in_game) {
         feat("Render resolution 25% to 200%", "", "Above 100% is supersampling: smoother edges. Graphics page.");
         feat("Colour grade and motion blur", "F2", "The films' green Matrix tint or deeper shadows; motion blur when the camera turns quickly (F2 while you play).");
         feat("Skip any cutscene or film", "NEW", "Press Start (Options) to skip a film or an in-engine cutscene and carry on playing.", "Play");
-        feat("Unlock everything", "NEW", "Every level, movie, making-of, cheat and extra in the game's own menus, on a copy of your save folder so your real saves stay as they were. Game page.");
+        feat("Every level open from the start", "NEW", "Pick any level in the game's own menus, new save or old. No setting needed.");
+        feat("Unlock everything", "NEW", "Every move and combo, movie, making-of, cheat and extra, on a copy of your save folder so your real saves stay as they were. Game page.");
         feat("Carry on from your last checkpoint", "NEW", "Continue a saved game from the last checkpoint you reached, not the start of the level. Game page.");
         feat("Controllers with their own button prompts", "", "Xbox, PlayStation and Switch controllers, each shown with its own buttons; a Modern layout (Focus on LB / L1, cover on LT / L2, fire on RT / R2) and keyboard and mouse. Controls page.");
         feat("DualSense haptics and adaptive triggers", "NEW", "Each gun has its own trigger resistance and kick, and punches and hits land in the grips. Other controllers rumble. Controls page.");
-        feat("Your own fight music", "", "Put your own tracks in a custom_music folder beside the game, named for the fight they play in (see README).");
         feat("Local co-op: split screen", "BETA", "Two players on one PC, each with their own half of the screen, on two controllers or one controller and the keyboard. LOCAL CO-OP on the main screen.", "Co-op & Online");
         feat("Online co-op with a lobby browser", "PRE-ALPHA", "Pick an open room, host your own, use a friend's code or let Quick match find someone. Each player runs their own copy of the game. Pre-alpha: expect problems while we polish it. ONLINE CO-OP on the main screen.");
         feat("Shortcut menu over the running game", "H", "H opens a small menu in the corner while you play: IMAX, frame rate, motion blur, depth of field, effects. The game keeps running.", "While you play");
@@ -3835,7 +3835,6 @@ bool RunLauncher() {
                     if (label == "Render resolution 25% to 200%") return pair("pv_render_50", "pv_render_200", "50%", "200%");
                     if (label == "Colour grade and motion blur") return pair("pv_grade_0", "pv_grade_1", "Original", "Matrix");
                     if (label == "Skip any cutscene or film") return one("pv_dof_0", "PRESS START TO SKIP");
-                    if (label == "Your own fight music") return one("pv_ph-brawl", "YOUR TRACKS, IN THE FIGHTS");
                     if (label == "Local co-op: split screen") return one("pv_coop_split", "TWO PLAYERS, ONE PC");
                     if (label == "Online co-op with a lobby browser") return one("pv_ph-hall", "ONLINE CO-OP \xC2\xB7 PRE-ALPHA");
                     if (label == "Performance overlay") return one("pv_game_stats_2", "F4 WHILE YOU PLAY");

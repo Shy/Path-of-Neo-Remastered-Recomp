@@ -218,15 +218,16 @@ void ApplyUnlock() {
             changed++;
         }
     }
-    if (kernel::G<uint8_t>(kExtras + 0x10) != 1 || kernel::G<uint8_t>(kCheats + 0x10) != 1) {
+    // LOCAL (PON): the levels above are open for everyone; the extras and cheats only with "Unlock everything"
+    if (g_unlock && (kernel::G<uint8_t>(kExtras + 0x10) != 1 || kernel::G<uint8_t>(kCheats + 0x10) != 1)) {
         kernel::G<uint8_t>(kExtras + 0x10) = 1;
         kernel::G<uint8_t>(kCheats + 0x10) = 1;
         changed++;
     }
     // the player object keeps its own copy of the extras bit set (+0xAC, 0x14 bytes) and copies it back over 0x2F04D8 at level
     // changes (0x4068C, 0x42FA2, 0x4450B): set it there too
-    if (const uint32_t pl = kernel::R32(0x2CF220); pl > 0x10000 && kernel::G<uint8_t>(pl + 0xAC + 0x10) != 1) kernel::G<uint8_t>(pl + 0xAC + 0x10) = 1;
-    if (changed) LOGR("levelselect: unlock all: %d records / flags set in memory (gs %08X)", changed, kernel::R32(kGameState));
+    if (const uint32_t pl = kernel::R32(0x2CF220); g_unlock && pl > 0x10000 && kernel::G<uint8_t>(pl + 0xAC + 0x10) != 1) kernel::G<uint8_t>(pl + 0xAC + 0x10) = 1;
+    if (changed) LOGR("levelselect: unlock: %d records / flags set in memory (gs %08X)", changed, kernel::R32(kGameState));
 }
 
 // LOCAL (PON): developer "give weapons": Neo's weapon inventory is [[0x2CF220]+0xD8]: 3 slots of 8 bytes from +4, [slot*8] and
@@ -377,7 +378,7 @@ void PonLevelSelectTick(X86Context& ctx) {
             }
         }
     }
-    if (g_unlock) ApplyUnlock();  // LOCAL (PON) agent/unlock: every frame (was every 15): a load or New Game is undone at once
+    ApplyUnlock();  // LOCAL (PON): every level is always open. agent/unlock: every frame (was every 15): a load or New Game is undone at once
     if (g_give.exchange(false)) LOGR("levelselect: give weapons: %d weapon(s) topped up", GiveAmmo());
     if (g_focus) {  // the Focus ability (0x1B, bit 27 of [[0x2CF220]+0x98])
         const uint32_t ab = kernel::R32(0x2CF220);
@@ -565,8 +566,7 @@ void PonLevelSelectTick(X86Context& ctx) {
 X86_EXTERN_FUNC(__imp__sub_00042878);
 X86_FUNC(sub_00042878) {
     __imp__sub_00042878(ctx, base);
-    if (!g_unlock) return;
-    LOGR("levelselect: New Game reset the progress records; unlock all applied again at once");
+    LOGR("levelselect: New Game reset the progress records; unlock applied again at once");
     const uint32_t eax = ctx.eax, ecx = ctx.ecx, edx = ctx.edx;
     ApplyUnlock();
     ctx.eax = eax; ctx.ecx = ecx; ctx.edx = edx;

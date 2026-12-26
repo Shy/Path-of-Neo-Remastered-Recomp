@@ -128,6 +128,7 @@ std::wstring PonDevHddName(const std::wstring& hdd) {
 }
 
 void PonLevelSelectInit() {
+    pon_ls::Enable(true);  // LOCAL (PON): the tick keeps every level open (levelselect.cpp ApplyUnlock)
     if (Dev()) pon_ls::Enable(true);
     if (PonDevUnlockWanted()) {
         pon_ls::Enable(true);  // the unlock runs on the level-select tick (no overlay, god mode or warp comes with it)
@@ -266,7 +267,7 @@ app::launcher::RegisterRow r_dev("Developer", app::launcher::Toggle("Developer t
     "For testing: F7 opens a level select overlay (warp to any level and section, god mode). Every level and section "
     "can be warped to without unlocking it. Off for normal play."));
 app::launcher::RegisterRow r_dev2("Game", app::launcher::Toggle("Unlock everything", &pon_dev_unlock_all,
-    "Unlocks every level, the movies, making-of, cheats and extras in the game's own menus. Your real saves are never touched: "
+    "Every level is already open. This adds every move and combo, the movies, making-of, cheats and extras. Your real saves are never touched: "
     "while this is on the game plays on its own copy of your save folder (games started in this mode are kept there, apart from your real saves). "
     "Takes effect when you press Play. Off for normal play."));
 }  // namespace
