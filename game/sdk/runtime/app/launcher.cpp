@@ -4443,7 +4443,7 @@ bool RunLauncher() {
             c.dl->AddCircle(c.P(icx, icy), 40 * s, ic, 48, 2 * s);
             c.dl->AddCircle(c.P(icx, icy), 12 * s, ic, 32, 2 * s);
             c.Tc(kBold, 30, icx, icy + 56, kText, drag ? "Let go to check this disc" : "Drag your disc file here");
-            c.Tc(kRegular, 19, icx, icy + 100, kBody, "Original Xbox version, North America, as an .iso file");
+            c.Tc(kBold, 22, icx, icy + 100, kText, "You need the USA Xbox version of the game, as an XISO (.iso) file");  // LOCAL (PON)
             const float by = dy + dh + 30;
             // LOCAL (PON): after a cancel the way out reads BACK, and Esc / B takes it on this screen too
             // LOCAL (PON) agent/launcher3: opened from the main screen with a game already set up (Help > Change game disc), the way
