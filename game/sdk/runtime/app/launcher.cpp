@@ -1237,8 +1237,46 @@ const launcher::Blob* FindArt(const char* name) {
 struct Picture {
     ComPtr<ID3D11ShaderResourceView> view;
     float w = 0, h = 0;
+    mutable uint64_t used = 0;  // LOCAL (PON): the frame it was last asked for
 };
 std::map<std::string, Picture> g_pictures;
+// LOCAL (PON): the textures are held up to this much; past it the least recently shown go (launcher_pics decodes to
+// about 550 MB in all). Trimmed only at the start of a frame, never what the last frame asked for.
+constexpr size_t kPictureBudget = size_t(128) << 20;
+uint64_t g_frame = 1;
+size_t g_picture_bytes = 0, g_picture_peak = 0;
+unsigned g_picture_loads = 0, g_picture_drops = 0;
+double g_frame_load_ms = 0, g_worst_load_ms = 0;  // time spent reading pictures, in one frame
+std::map<std::string, bool> g_have_picture;       // HavePic's answers
+size_t PictureBytes(const Picture& p) { return p.view ? size_t(p.w) * size_t(p.h) * 4 : 0; }
+void DropPreviewPictures() {
+    for (auto it = g_pictures.begin(); it != g_pictures.end();) {
+        if (it->first.rfind("pv_", 0) != 0) {
+            ++it;
+            continue;
+        }
+        g_picture_bytes -= PictureBytes(it->second);
+        it = g_pictures.erase(it);
+    }
+    g_have_picture.clear();
+}
+bool g_forget_previews = false;
+// LOCAL (PON): between frames, when no draw list refers to a texture
+void TrimPictures() {
+    g_worst_load_ms = std::max(g_worst_load_ms, g_frame_load_ms);
+    g_frame_load_ms = 0;
+    if (g_forget_previews) g_forget_previews = false, DropPreviewPictures();
+    const uint64_t last = g_frame++;
+    while (g_picture_bytes > kPictureBudget) {
+        auto oldest = g_pictures.end();
+        for (auto it = g_pictures.begin(); it != g_pictures.end(); ++it)
+            if (it->second.view && it->second.used < last && (oldest == g_pictures.end() || it->second.used < oldest->second.used)) oldest = it;
+        if (oldest == g_pictures.end()) break;  // one frame needs more than the budget
+        g_picture_bytes -= PictureBytes(oldest->second);
+        g_pictures.erase(oldest);
+        g_picture_drops++;
+    }
+}
 // LOCAL (PON): a preview file: the player's own (launcher_art, Make previews), else the one that comes with the port
 // (launcher_pics, release/launcher_pics in the repository)
 fs::path ArtFile(const std::string& file) {
@@ -1249,8 +1287,7 @@ fs::path ArtFile(const std::string& file) {
 bool g_pv_status_read = false, g_pace_read = false;  // LOCAL (PON): pv_status.txt and pv_pace.txt, read again after Make previews
 void ForgetPreviews() {  // LOCAL (PON)
     g_pv_status_read = g_pace_read = false;
-    for (auto it = g_pictures.begin(); it != g_pictures.end();)
-        it = it->first.rfind("pv_", 0) == 0 ? g_pictures.erase(it) : std::next(it);
+    g_forget_previews = true;  // LOCAL (PON): may be called mid-frame: the textures go at the start of the next one
 }
 ID3D11Device* g_device = nullptr;
 
@@ -1274,6 +1311,9 @@ bool MakePicture(Picture& p, const uint8_t* px, UINT w, UINT h) {
         return false;
     p.w = float(w);
     p.h = float(h);
+    g_picture_bytes += PictureBytes(p);  // LOCAL (PON)
+    g_picture_peak = std::max(g_picture_peak, g_picture_bytes);
+    g_picture_loads++;
     return true;
 }
 
@@ -1281,21 +1321,28 @@ std::string* g_pic_sig = nullptr;  // LOCAL (PON): records the pictures the midd
 const Picture* Pic(const std::string& name) {
     if (g_pic_sig) *g_pic_sig += name + "|";
     auto it = g_pictures.find(name);
-    if (it != g_pictures.end()) return it->second.view ? &it->second : nullptr;
+    if (it != g_pictures.end()) {
+        it->second.used = g_frame;  // LOCAL (PON)
+        return it->second.view ? &it->second : nullptr;
+    }
     Picture& p = g_pictures[name];
+    p.used = g_frame;
+    struct LoadTime {  // LOCAL (PON)
+        std::chrono::steady_clock::time_point t0 = std::chrono::steady_clock::now();
+        ~LoadTime() { g_frame_load_ms += std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count(); }
+    } load_time;
     if (name.rfind("game:", 0) == 0) {  // LOCAL (PON): the player's own game
         auto g = g_game_art.find(name.substr(5));
         if (g == g_game_art.end() || g->second.rgba.empty()) return nullptr;
         return MakePicture(p, g->second.rgba.data(), UINT(g->second.w), UINT(g->second.h)) ? &p : nullptr;
     }
-    static std::map<std::string, std::vector<unsigned char>> local;
+    std::vector<unsigned char> data;  // LOCAL (PON): the file's bytes only while it is decoded (they were all kept)
     launcher::Blob own{};
     const launcher::Blob* b = nullptr;
     {
         std::error_code ec;
         const fs::path f = ArtFile(name + ".jpg");
         if (fs::is_regular_file(f, ec)) {
-            std::vector<unsigned char>& data = local[name];
             if (FILE* fp = _wfopen(f.c_str(), L"rb")) {
                 std::fseek(fp, 0, SEEK_END);
                 data.resize(size_t(std::max(0L, std::ftell(fp))));
@@ -1324,6 +1371,14 @@ const Picture* Pic(const std::string& name) {
     std::vector<uint8_t> px(size_t(w) * h * 4);
     if (FAILED(conv->CopyPixels(nullptr, w * 4, UINT(px.size()), px.data()))) return nullptr;
     return MakePicture(p, px.data(), w, h) ? &p : nullptr;
+}
+
+// LOCAL (PON): whether there is such a picture, without reading it (searching a setting's steps loaded every one)
+bool HavePic(const std::string& name) {
+    auto it = g_have_picture.find(name);
+    if (it != g_have_picture.end()) return it->second;
+    std::error_code ec;
+    return g_have_picture[name] = fs::is_regular_file(ArtFile(name + ".jpg"), ec) || FindArt((name + ".jpg").c_str()) != nullptr;
 }
 
 // LOCAL (PON): the start screen's art from the player's game: the logo, the menu's code fractals, the light rays, the
@@ -1472,11 +1527,11 @@ bool RealPreview(const std::string& label, RealPv& pv) {
     else if (key == "sharpen") raw = s.fx_sharpen;
     pv.shown_value = raw != off;
     uint32_t after = pv.shown_value ? cur : usual;
-    if (raw != cur || !Pic(stem(after))) {  // a slider value between the captured steps
+    if (raw != cur || !HavePic(stem(after))) {  // a slider value between the captured steps
         const uint32_t want = pv.shown_value ? raw : usual;
         int best = -1;
         for (uint32_t v = 0; v <= 200; v++)
-            if (v != off && Pic(stem(v)) && (best < 0 || (v > want ? v - want : want - v) < (uint32_t(best) > want ? best - want : want - best))) best = int(v);
+            if (v != off && HavePic(stem(v)) && (best < 0 || (v > want ? v - want : want - v) < (uint32_t(best) > want ? best - want : want - best))) best = int(v);
         const bool numeric = key == "render" || key == "aniso" || key == "bloom" || key == "ao" || key == "shstr" || key == "sharpen";
         if (best >= 0 && numeric) after = uint32_t(best);  // numeric sliders only: choices never borrow another value's picture
     }
@@ -2501,6 +2556,7 @@ bool RunLauncher() {
 
         ImGui_ImplDX11_NewFrame();
         ImGui_ImplWin32_NewFrame();
+        TrimPictures();  // LOCAL (PON): before anything of this frame is drawn
         ImGui::NewFrame();
         const double now = ImGui::GetTime();
         if (script_t0 < 0) script_t0 = now;
@@ -4492,7 +4548,16 @@ bool RunLauncher() {
     input::SetRaw(false);
     if (tick_off > 0) input::Rumble(0, 0, 0);
     if (ole) RevokeDragDrop(hwnd);
+    // LOCAL (PON): every launcher picture goes before the game starts: the textures, and the game's start screen art
+    LOGR("launcher: pictures: %u read, %u dropped, held %.0f MB at the end, peak %.0f MB, most reading in one frame %.0f ms", g_picture_loads,
+         g_picture_drops, g_picture_bytes / 1048576.0, g_picture_peak / 1048576.0, std::max(g_worst_load_ms, g_frame_load_ms));
     g_pictures.clear();
+    g_have_picture.clear();
+    g_game_art.clear();
+    g_picture_bytes = g_picture_peak = 0;
+    g_picture_loads = g_picture_drops = 0;
+    g_frame_load_ms = g_worst_load_ms = 0;
+    g_forget_previews = false;
     ImGui_ImplDX11_Shutdown();
     ImGui_ImplWin32_Shutdown();
     ImGui::DestroyContext();
