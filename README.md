@@ -8,7 +8,7 @@ as a `.iso` image made from that disc. The PAL, PS2, GameCube and PC versions do
 
 ## Play
 
-1. Download `PathOfNeoRemastered-1.0.0-Windows-x64.zip` from the [releases page](https://github.com/TheRealAfsan/Path-of-Neo-Recomp/releases)
+1. Download `PathOfNeoRemastered-v1.0.0-Windows-x64.zip` from the [releases page](https://github.com/TheRealAfsan/Path-of-Neo-Recomp/releases)
    and extract it to a folder you can write to (not Program Files).
 2. Run `PathOfNeoRemastered.exe`, choose **Load game file** and pick your `.iso`.
 3. Press **Play**. The first start prepares the game's code on your PC. This happens once.
