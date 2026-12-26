@@ -50,10 +50,6 @@ HD TEXTURE PACK (optional)
   https://github.com/TheRealAfsan/Path-of-Neo-HD-Pack/releases/tag/hd-pack-v1
   Unzip it into this folder.
 
-YOUR OWN FIGHT MUSIC (optional)
-  Make a folder custom_music and put your own files in it, named chateau_fight,
-  burly_brawl, captains_meeting or smith_final (.mp3 .wav .flac .ogg).
-
 NVIDIA
   This program uses NVIDIA DLSS and NVIDIA Reflex (NVIDIA RTX technology).
   Copyright (c) NVIDIA Corporation. All rights reserved. NVIDIA, NVIDIA RTX,
