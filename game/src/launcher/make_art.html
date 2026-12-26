@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- The launcher's built-in art (original drawings, no game images): a corridor seen as code, green glyph streams on the
+     walls and on square pillars, a cold light at the far end. Dark and restrained so it reads under the launcher's wash.
+     The player's own game replaces the backgrounds with real frames (launcher_art\ beside the exe, made by the game).
+     scripts/make_launcher_art.py opens this in headless Chrome and saves each picture as JPEG into art/. -->
+<html><head><meta charset="utf-8"></head><body><pre id="out"></pre><script>
+const GLYPHS = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789Z:.=*+-<>¦|';
+function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+function mk(w, h) { const c = document.createElement('canvas'); c.width = Math.max(2, Math.round(w)); c.height = Math.max(2, Math.round(h)); return c; }
+const FOG = [3, 9, 6];
+const mixc = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+const rgba = (c, a) => 'rgba(' + c.join(',') + ',' + a + ')';
+
+// o: tex (glyph detail), ao (contact shadows), bloom (0..3.4), red (red pill), cx (camera centre for wide shapes)
+function draw(g, w, h, o) {
+  const f = h * 0.95, cx = w * (o.cx || 0.56), cy = h * 0.47;
+  const P = (x, y, z) => [cx + x / z * f, cy - (y - 1.7) / z * f];
+  const R = rng(7), hue = o.red ? [255, 60, 70] : [0, 255, 65], head = o.red ? [255, 215, 215] : [210, 255, 222];
+  const fogAt = (z) => Math.min(1, Math.pow(z / 46, 0.75));
+  g.fillStyle = 'rgb(' + FOG.join(',') + ')'; g.fillRect(0, 0, w, h);
+  const quad = (pts, fill) => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fillStyle = fill; g.fill(); };
+  // the far light
+  const L = P(0, 1.9, 60), lr = h * 0.42;
+  let gr = g.createRadialGradient(L[0], L[1], 0, L[0], L[1], lr * (1 + (o.bloom || 0) * 0.5));
+  gr.addColorStop(0, rgba(o.red ? [120, 40, 44] : [40, 110, 70], 0.55 + (o.bloom || 0) * 0.08)); gr.addColorStop(1, rgba(FOG, 0));
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  quad([P(-0.9, 0, 60), P(0.9, 0, 60), P(0.9, 3.6, 60), P(-0.9, 3.6, 60)], rgba(head, 0.85));
+  // floor and ceiling: dark, a faint green grid
+  const Z0 = 1.15, Z1 = 60, X = 4.2, Y = 6.2;
+  quad([P(-X, 0, Z0), P(X, 0, Z0), P(X, 0, Z1), P(-X, 0, Z1)], 'rgb(5,12,8)');
+  quad([P(-X, Y, Z0), P(X, Y, Z0), P(X, Y, Z1), P(-X, Y, Z1)], 'rgb(2,6,4)');
+  g.lineWidth = Math.max(1, h / 1100);
+  for (let z = 2; z < Z1; z += 1.2) { const a = P(-X, 0, z), b = P(X, 0, z); g.strokeStyle = rgba(hue, 0.10 * (1 - fogAt(z))); g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); }
+  for (let x = -X; x <= X + 0.01; x += 0.7) { const a = P(x, 0, Z0), b = P(x, 0, Z1); const gg = g.createLinearGradient(a[0], a[1], b[0], b[1]); gg.addColorStop(0, rgba(hue, 0.10)); gg.addColorStop(1, rgba(hue, 0)); g.strokeStyle = gg; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); }
+  // walls
+  quad([P(-X, 0, Z0), P(-X, 0, Z1), P(-X, Y, Z1), P(-X, Y, Z0)], 'rgb(3,9,6)');
+  quad([P(X, 0, Z0), P(X, 0, Z1), P(X, Y, Z1), P(X, Y, Z0)], 'rgb(3,9,6)');
+  // a glyph stream: a column of glyphs on a plane, brightest at its head, fading up the tail
+  const font = (px) => (o.tex ? '600 ' : '400 ') + px.toFixed(1) + 'px "MS Gothic", "Yu Gothic", monospace';
+  const stream = (place, len, headY, cell, z, alpha) => {
+    for (let k = 0; k < len; k++) {
+      const y = headY + k * cell; if (y > Y - 0.1 || y < 0.05) continue;
+      const p = place(y), px = cell / z * f * 0.95; if (px < 2.2) return;
+      const t = k / len, fade = 1 - fogAt(z);
+      const col = k === 0 ? head : mixc(hue, FOG, t * 0.85);
+      g.font = font(px); g.fillStyle = rgba(col, Math.max(0, alpha * fade * (k === 0 ? 1 : 0.85 - t * 0.7)));
+      const ch = o.tex ? GLYPHS[Math.floor(R() * GLYPHS.length)] : '|';
+      g.fillText(ch, p[0] - px * 0.3, p[1]);
+      if (k === 0 && o.bloom) { const r = px * (0.5 + o.bloom * 0.75); const b = g.createRadialGradient(p[0], p[1] - px * 0.35, 0, p[0], p[1] - px * 0.35, r); b.addColorStop(0, rgba(hue, 0.16 * fade * Math.min(2.2, o.bloom))); b.addColorStop(1, rgba(hue, 0)); g.fillStyle = b; g.fillRect(p[0] - r, p[1] - px * 0.35 - r, r * 2, r * 2); }
+    }
+  };
+  g.textBaseline = 'alphabetic';
+  for (const side of [-1, 1]) for (let z = 2.2; z < Z1; z += 0.22) {
+    if (R() < 0.3) continue;
+    stream((y) => P(side * X, y, z), 6 + Math.floor(R() * 18), R() * Y, 0.16, z, 0.7);
+  }
+  // square pillars in two rows, their faces dark, streams down the faces seen
+  for (let z = 52; z >= 4; z -= 6) for (const side of [-1, 1]) {
+    const x0 = side * 2.5 - 0.35, x1 = side * 2.5 + 0.35, z0 = z - 0.35, z1 = z + 0.35, fo = fogAt(z);
+    const face = mixc([7, 16, 11], FOG, fo * 0.6), sideC = mixc([4, 11, 7], FOG, fo * 0.6);
+    const inner = side < 0 ? x1 : x0;
+    quad([P(inner, 0, z0), P(inner, 0, z1), P(inner, Y, z1), P(inner, Y, z0)], 'rgb(' + sideC + ')');
+    quad([P(x0, 0, z0), P(x1, 0, z0), P(x1, Y, z0), P(x0, Y, z0)], 'rgb(' + face + ')');
+    if (o.ao) for (let j = 1; j <= 5; j++) { const e = 0.12 * j; quad([P(x0 - e, 0, z0 - e), P(x1 + e, 0, z0 - e), P(x1 + e, 0, z1 + e), P(x0 - e, 0, z1 + e)], 'rgba(0,0,0,0.16)'); }
+    for (let c = 0; c < 3; c++) { const xx = x0 + 0.12 + c * 0.23; stream((y) => P(xx, y, z0 - 0.01), 5 + Math.floor(R() * 12), R() * Y, 0.2, z0, 0.9); }
+    g.strokeStyle = rgba(hue, 0.18 * (1 - fo)); g.lineWidth = Math.max(1, h / 900);
+    const e0 = P(x0, 0, z0), e1 = P(x0, Y, z0), e2 = P(x1, 0, z0), e3 = P(x1, Y, z0);
+    g.beginPath(); g.moveTo(...e0); g.lineTo(...e1); g.moveTo(...e2); g.lineTo(...e3); g.stroke();
+  }
+  if (o.ao) for (const side of [-1, 1]) for (let j = 1; j <= 5; j++) quad([P(side * X, 0, Z0), P(side * X, 0, Z1), P(side * (X - 0.18 * j), 0, Z1), P(side * (X - 0.18 * j), 0, Z0)], 'rgba(0,0,0,0.14)');
+  // vignette
+  gr = g.createRadialGradient(cx, cy, h * 0.2, cx, cy, Math.max(w, h) * 0.75); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.7)');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+}
+function scene(w, h, o) {
+  const k = o.k || 1, a = mk(w * k, h * k), out = mk(w, h), g = out.getContext('2d');
+  draw(a.getContext('2d'), a.width, a.height, o);
+  g.imageSmoothingEnabled = !o.jag;
+  g.drawImage(a, 0, 0, w, h);
+  if (o.blur) {
+    const c2 = mk(w, h), g2 = c2.getContext('2d'); g2.filter = 'blur(' + o.blur * h / 420 + 'px)'; g2.drawImage(out, 0, 0); g2.filter = 'none';
+    if (o.all) { g.clearRect(0, 0, w, h); g.drawImage(c2, 0, 0); }
+    else {  // depth of field: the far middle blurred, the near edges sharp
+      const ccx = w * (o.cx || 0.56), m = g.createRadialGradient(ccx, h * 0.47, 0, ccx, h * 0.47, h * 0.55); m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+      const c3 = mk(w, h), g3 = c3.getContext('2d'); g3.fillStyle = m; g3.fillRect(0, 0, w, h); g3.globalCompositeOperation = 'source-in'; g3.drawImage(c2, 0, 0);
+      g.drawImage(c3, 0, 0);
+    }
+  }
+  return out;
+}
+const soft = { tex: 1, ao: 1, bloom: 1, blur: 0, jag: false, k: 1 };
+const V = (o) => Object.assign({}, soft, o);
+const jobs = [
+  ['bg_16x9', 2560, 1440, { tex: 1, ao: 1, bloom: 1, blur: 1.2, all: 1 }],
+  ['bg_21x9', 3440, 1440, { tex: 1, ao: 1, bloom: 1, blur: 1.2, all: 1, cx: 0.6 }],
+  ['bg_32x9', 5120, 1440, { tex: 1, ao: 1, bloom: 1, blur: 1.2, all: 1, cx: 0.6 }],
+  ['bg_paused', 2560, 1440, { tex: 1, ao: 1, bloom: 1.5, blur: 0.8, all: 1 }],
+  ['pv_plain', 1040, 1080, { tex: 1, ao: 1, bloom: 1 }],
+  ['pv_soft', 1040, 1080, soft],
+  ['pv_dof1', 1040, 1080, V({ blur: 1.2 })],
+  ['pv_dof2', 1040, 1080, V({ blur: 2.4 })],
+  ['pv_dof3', 1040, 1080, V({ blur: 4.5 })],
+  ['pv_bloom0', 1040, 1080, V({ bloom: 0 })],
+  ['pv_bloom2', 1040, 1080, V({ bloom: 2 })],
+  ['pv_bloom3', 1040, 1080, V({ bloom: 3.4 })],
+  ['pv_ao0', 1040, 1080, V({ ao: 0 })],
+  ['pv_aa0', 1040, 1080, V({ jag: true, k: 0.5 })],
+  ['pv_res1', 1040, 1080, V({ k: 0.3 })],
+  ['pv_res2', 1040, 1080, V({ k: 0.55 })],
+  ['pv_res3', 1040, 1080, V({ k: 0.8 })],
+  ['pv_tex0', 1040, 1080, V({ tex: 0 })],
+  ['pv_filter0', 1040, 1080, soft, 'filter'],
+  ['pv_red', 1040, 1080, V({ red: true })],
+  ['dp_16x9', 960, 540, { tex: 1, ao: 1, bloom: 1 }],
+  ['dp_21x9', 1260, 540, { tex: 1, ao: 1, bloom: 1, cx: 0.6 }],
+  ['dp_32x9', 1920, 540, { tex: 1, ao: 1, bloom: 1, cx: 0.6 }],
+];
+const out = [];
+for (const [name, w, h, o, extra] of jobs) {
+  const c = mk(w, h), g = c.getContext('2d');
+  g.drawImage(scene(w, h, o), 0, 0);
+  if (extra === 'filter') { g.filter = 'blur(' + (1.2 * h / 540) + 'px)'; g.drawImage(c, 0, h * 0.5, w, h * 0.5, 0, h * 0.5, w, h * 0.5); g.filter = 'none'; }
+  out.push(name + ' ' + c.toDataURL('image/jpeg', 0.88));
+}
+document.getElementById('out').textContent = out.join('\n');
+</script></body></html>

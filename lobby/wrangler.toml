@@ -1,0 +1,22 @@
+name = "pon-lobby"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+# the public room list (server browser): one object for all rooms
+[[durable_objects.bindings]]
+name = "DIRECTORY"
+class_name = "Directory"
+
+# quick match: one object pairs players who are looking
+[[durable_objects.bindings]]
+name = "MATCH"
+class_name = "Matchmaker"
+
+# Free plan: Durable Objects must be SQLite-backed.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room", "Directory", "Matchmaker"]

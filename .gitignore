@@ -1,0 +1,7 @@
+/deps/
+/dist/
+/game/assets/
+/game/generated/
+/game/out/
+.wrangler/
+__pycache__/

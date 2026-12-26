@@ -1,0 +1,1147 @@
+# Recompiler input for default.xbe, written by xbe_symbols
+
+[xbe]
+path = "assets/default.xbe"
+title = 0x4947007C
+entry = 0x17E572
+xdk = 5849
+out = "generated/game"
+partitions = 64
+code_sections = [".text", "D3D", "XGRPH", "DSOUND", "PSFD_I", "PSFD_B", "PSFD_P", "PSFD00", "XPP"]
+library = "PathOfNeoRemastered.dll"  # <exe>.dll, which the executable delay loads
+
+# extra entry points
+[functions]
+# callback stored at object+0x418 (mov [eax+0x418], 0xBADBB at 0xB1753), called from 0xB97BD in level one combat;
+# it sits right after a byte table, so the scan missed it (trap "indirect call to 000BADBB", run aud3 at 361 s)
+0xBADBB = "cb_obj418_BADBB"
+
+# functions the host replaces or calls by name, 0 where the image has none
+[symbols]
+_CIacos                                              = 0x1F9E50
+_CIasin                                              = 0x1FA750
+accept                                               = 0
+bind                                                 = 0
+BinkDoFrame                                          = 0
+BinkGetSummary                                       = 0
+BinkNextFrame                                        = 0
+BinkWait                                             = 0
+CDevice_KickOff                                      = 0x221740
+CDirectSoundStream_AddRef                            = 0
+CDirectSoundStream_Discontinuity                     = 0
+CDirectSoundStream_Flush                             = 0
+CDirectSoundStream_FlushEx                           = 0
+CDirectSoundStream_GetInfo                           = 0
+CDirectSoundStream_GetStatus                         = 0
+CDirectSoundStream_Pause                             = 0
+CDirectSoundStream_Process                           = 0
+CDirectSoundStream_Release                           = 0
+CDirectSoundStream_SetFilter                         = 0
+CDirectSoundStream_SetFormat                         = 0
+CDirectSoundStream_SetFrequency                      = 0
+CDirectSoundStream_SetHeadroom                       = 0
+CDirectSoundStream_SetI3DL2Source                    = 0
+CDirectSoundStream_SetMaxDistance                    = 0
+CDirectSoundStream_SetMinDistance                    = 0
+CDirectSoundStream_SetMixBins                        = 0
+CDirectSoundStream_SetMixBinVolumes                  = 0
+CDirectSoundStream_SetPosition                       = 0
+CDirectSoundStream_SetVelocity                       = 0
+CDirectSoundStream_SetVolume                         = 0
+closesocket                                          = 0
+connect                                              = 0
+crt_acos                                             = 0x1F9E6D
+crt_asin                                             = 0x1FA76D
+crt_atan                                             = 0x1FA83F
+crt_cos                                              = 0x1F9FFD
+crt_log                                              = 0x1FB203
+crt_log10                                            = 0x1FB2DF
+crt_pow                                              = 0x1FAAE4
+crt_sin                                              = 0x1FA0AD
+crt_sqrt                                             = 0x1F91B1
+crt_tan                                              = 0x1FA8E1
+D3D_BlockOnResource                                  = 0x221C50
+D3D_BlockOnTime                                      = 0x221920
+D3D_InitDefaultState                                 = 0x222820
+D3D_InternalAddRef                                   = 0x21BE30
+D3D_InternalRelease                                  = 0x21BFC0
+D3D_KickOffAndWaitForIdle                            = 0x221C30
+D3D_MakeRequestedSpace                               = 0x221A90
+D3D_SetFence                                         = 0x221860
+D3DDevice_Begin                                      = 0x2204B0
+D3DDevice_BeginPush                                  = 0
+D3DDevice_BlockOnFence                               = 0x21C290
+D3DDevice_BlockUntilVerticalBlank                    = 0x21C2F0
+D3DDevice_Clear                                      = 0x21FAD0
+D3DDevice_CopyRects                                  = 0
+D3DDevice_CreatePixelShader                          = 0x21D320
+D3DDevice_CreateVertexShader                         = 0
+D3DDevice_DeletePixelShader                          = 0
+D3DDevice_DeleteVertexShader                         = 0
+D3DDevice_DrawIndexedVertices                        = 0x220160
+D3DDevice_DrawVertices                               = 0x2200C0
+D3DDevice_DrawVerticesUP                             = 0x21FF50
+D3DDevice_EnableOverlay                              = 0
+D3DDevice_End                                        = 0x2204F0
+D3DDevice_EndPush                                    = 0
+D3DDevice_FlushVertexCache                           = 0
+D3DDevice_GetBackBuffer2                             = 0x21C710
+D3DDevice_GetDepthStencilSurface2                    = 0
+D3DDevice_GetRenderTarget2                           = 0
+D3DDevice_GetTile                                    = 0x21C320
+D3DDevice_GetVertexShaderFunction                    = 0
+D3DDevice_InsertFence                                = 0x21C410
+D3DDevice_IsFencePending                             = 0
+D3DDevice_LightEnable                                = 0
+D3DDevice_LoadVertexShader                           = 0x21F5A0
+D3DDevice_LoadVertexShaderProgram                    = 0x21F600
+D3DDevice_MakeSpace                                  = 0x221BD0
+D3DDevice_PersistDisplay                             = 0
+D3DDevice_Release                                    = 0x21C240
+D3DDevice_SelectVertexShader                         = 0x21F670
+D3DDevice_SetFlickerFilter                           = 0x21C360
+D3DDevice_SetGammaRamp                               = 0x21C090
+D3DDevice_SetIndices                                 = 0
+D3DDevice_SetLight                                   = 0
+D3DDevice_SetMaterial                                = 0
+D3DDevice_SetPalette                                 = 0
+D3DDevice_SetPixelShader                             = 0x21D370
+D3DDevice_SetPixelShaderConstant                     = 0x21D570
+D3DDevice_SetRenderState_BackFillMode                = 0x21DFB0
+D3DDevice_SetRenderState_CullMode                    = 0x21DC40
+D3DDevice_SetRenderState_DoNotCullUncompressed       = 0x21EE50
+D3DDevice_SetRenderState_Dxt1NoiseEnable             = 0x21DE00
+D3DDevice_SetRenderState_EdgeAntiAlias               = 0x21DB70
+D3DDevice_SetRenderState_FillMode                    = 0x21DF60
+D3DDevice_SetRenderState_FogColor                    = 0x21DBF0
+D3DDevice_SetRenderState_FrontFace                   = 0x21DCB0
+D3DDevice_SetRenderState_LineWidth                   = 0x21DD90
+D3DDevice_SetRenderState_LogicOp                     = 0x21DF00
+D3DDevice_SetRenderState_MultiSampleAntiAlias        = 0x21EED0
+D3DDevice_SetRenderState_MultiSampleMask             = 0x21EF50
+D3DDevice_SetRenderState_MultiSampleMode             = 0x21EE70
+D3DDevice_SetRenderState_MultiSampleRenderTargetMode = 0x21EEA0
+D3DDevice_SetRenderState_NormalizeNormals            = 0x21DCF0
+D3DDevice_SetRenderState_OcclusionCullEnable         = 0x21ED30
+D3DDevice_SetRenderState_PSTextureModes              = 0x21D840
+D3DDevice_SetRenderState_RopZCmpAlwaysRead           = 0x21EE10
+D3DDevice_SetRenderState_RopZRead                    = 0x21EE30
+D3DDevice_SetRenderState_SampleAlpha                 = 0x21EFA0
+D3DDevice_SetRenderState_ShadowFunc                  = 0x21DBB0
+D3DDevice_SetRenderState_Simple                      = 0x21D870
+D3DDevice_SetRenderState_StencilCullEnable           = 0x21EDA0
+D3DDevice_SetRenderState_StencilEnable               = 0x21EBF0
+D3DDevice_SetRenderState_StencilFail                 = 0x21EC90
+D3DDevice_SetRenderState_TextureFactor               = 0x21DD30
+D3DDevice_SetRenderState_TwoSidedLighting            = 0x21E010
+D3DDevice_SetRenderState_VertexBlend                 = 0x21E090
+D3DDevice_SetRenderState_YuvEnable                   = 0x21ED00
+D3DDevice_SetRenderState_ZEnable                     = 0x21EB60
+D3DDevice_SetRenderStateNotInline                    = 0x21D8A0
+D3DDevice_SetRenderTarget                            = 0x21C490
+D3DDevice_SetRenderTargetFast                        = 0
+D3DDevice_SetScissors                                = 0x21CC60
+D3DDevice_SetScreenSpaceOffset                       = 0x21CF60
+D3DDevice_SetShaderConstantMode                      = 0x21F710
+D3DDevice_SetSoftDisplayFilter                       = 0x21C3B0
+D3DDevice_SetStreamSource                            = 0x21F510
+D3DDevice_SetTexture                                 = 0x21C990
+D3DDevice_SetTextureStageStateNotInline              = 0x21E2E0
+D3DDevice_SetTextureState_BorderColor                = 0x21E260
+D3DDevice_SetTextureState_BumpEnv                    = 0x21E1F0
+D3DDevice_SetTextureState_ColorKeyColor              = 0x21E2A0
+D3DDevice_SetTextureState_TexCoordIndex              = 0x21E0E0
+D3DDevice_SetTile                                    = 0x21CC50
+D3DDevice_SetTransform                               = 0x21C120
+D3DDevice_SetVertexShader                            = 0x21F960
+D3DDevice_SetVertexShaderConstant1                   = 0x21F290
+D3DDevice_SetVertexShaderConstant1Fast               = 0x21F2F0
+D3DDevice_SetVertexShaderConstant4                   = 0x21F340
+D3DDevice_SetVertexShaderConstantNotInlineFast       = 0x21F3F0
+D3DDevice_SetViewport                                = 0x21C760
+D3DDevice_Swap                                       = 0x221020
+D3DDevice_SwitchTexture                              = 0
+D3DResource_BlockUntilNotBusy                        = 0
+D3DResource_IsBusy                                   = 0x21BDF0
+Direct3D_CreateDevice                                = 0x221270
+DirectSoundCreate                                    = 0x25A154
+DirectSoundCreateBuffer                              = 0
+DirectSoundCreateStream                              = 0
+DirectSoundDoWork                                    = 0x258974
+DirectSoundUseFullHRTF                               = 0x257AFC
+DirectSoundUseLightHRTF                              = 0
+getsockname                                          = 0
+getsockopt                                           = 0
+IDirectSound_CommitDeferredSettings                  = 0x259A8B
+IDirectSound_CommitEffectData                        = 0
+IDirectSound_CreateSoundBuffer                       = 0x259E7F
+IDirectSound_DownloadEffectsImage                    = 0x2587D5
+IDirectSound_EnableHeadphones                        = 0x2587FC
+IDirectSound_GetEffectData                           = 0
+IDirectSound_GetOutputLevels                         = 0
+IDirectSound_GetSpeakerConfig                        = 0
+IDirectSound_Release                                 = 0x257ACB
+IDirectSound_SetDistanceFactor                       = 0x259EA3
+IDirectSound_SetDopplerFactor                        = 0x259EC7
+IDirectSound_SetEffectData                           = 0
+IDirectSound_SetI3DL2Listener                        = 0x259F8E
+IDirectSound_SetMixBinHeadroom                       = 0x258818
+IDirectSound_SetOrientation                          = 0x259EEB
+IDirectSound_SetPosition                             = 0x259F35
+IDirectSound_SetRolloffFactor                        = 0x259F6A
+IDirectSound_SetVelocity                             = 0
+IDirectSound_SynchPlayback                           = 0
+IDirectSoundBuffer_GetCurrentPosition                = 0x258908
+IDirectSoundBuffer_GetStatus                         = 0x2588EC
+IDirectSoundBuffer_Lock                              = 0x258944
+IDirectSoundBuffer_Pause                             = 0
+IDirectSoundBuffer_Play                              = 0x25888C
+IDirectSoundBuffer_Release                           = 0x257AE6
+IDirectSoundBuffer_SetAllParameters                  = 0
+IDirectSoundBuffer_SetBufferData                     = 0x259698
+IDirectSoundBuffer_SetCurrentPosition                = 0x258928
+IDirectSoundBuffer_SetEG                             = 0
+IDirectSoundBuffer_SetFilter                         = 0
+IDirectSoundBuffer_SetFormat                         = 0x25967C
+IDirectSoundBuffer_SetFrequency                      = 0x258FEA
+IDirectSoundBuffer_SetHeadroom                       = 0x258854
+IDirectSoundBuffer_SetI3DL2Source                    = 0
+IDirectSoundBuffer_SetLoopRegion                     = 0
+IDirectSoundBuffer_SetMaxDistance                    = 0x259022
+IDirectSoundBuffer_SetMinDistance                    = 0x259046
+IDirectSoundBuffer_SetMixBins                        = 0x259006
+IDirectSoundBuffer_SetMixBinVolumes                  = 0x258870
+IDirectSoundBuffer_SetOutputBuffer                   = 0
+IDirectSoundBuffer_SetPlayRegion                     = 0
+IDirectSoundBuffer_SetPosition                       = 0x25906A
+IDirectSoundBuffer_SetRolloffCurve                   = 0
+IDirectSoundBuffer_SetVelocity                       = 0x25909F
+IDirectSoundBuffer_SetVolume                         = 0x258838
+IDirectSoundBuffer_Stop                              = 0x2588B0
+IDirectSoundBuffer_StopEx                            = 0x2588C8
+IDirectSoundBuffer_Unlock                            = 0x257AE1
+IDirectSoundStream_SetEG                             = 0
+ioctlsocket                                          = 0
+listen                                               = 0
+Lock2DSurface                                        = 0x223BC0
+recv                                                 = 0
+recvfrom                                             = 0
+select                                               = 0
+send                                                 = 0
+sendto                                               = 0
+setsockopt                                           = 0
+shutdown                                             = 0
+socket                                               = 0
+WSACancelOverlappedIO                                = 0
+WSAGetLastError                                      = 0
+WSAGetOverlappedResult                               = 0
+WSARecv                                              = 0
+WSARecvFrom                                          = 0
+WSASend                                              = 0
+WSASendTo                                            = 0
+WSAStartup                                           = 0
+XAudioDownloadEffectsImage                           = 0
+XInitDevices                                         = 0x277137
+XInputClose                                          = 0x277C2C
+XInputGetState                                       = 0x277E10
+XInputOpen                                           = 0x277BD6
+XInputSetState                                       = 0x277E83
+XLaunchNewImageA                                     = 0x17DCF2
+XMountUtilityDrive                                   = 0x17DBED
+XNetCreateKey                                        = 0
+XNetDnsLookup                                        = 0
+XNetDnsRelease                                       = 0
+XNetGetEthernetLinkStatus                            = 0
+XNetGetTitleXnAddr                                   = 0
+XNetInAddrToXnAddr                                   = 0
+XNetRandom                                           = 0
+XNetRegisterKey                                      = 0
+XNetStartup                                          = 0
+XNetUnregisterKey                                    = 0
+XNetXnAddrToInAddr                                   = 0
+XOnlineCleanup                                       = 0
+XOnlineStartup                                       = 0
+D3DDevice_SetDepthClipPlanes                          = 0x21EAC0  # found by hand: crash at 0x21EB45, function not in the XDK signatures
+
+[data]
+D3D_DeferredTextureState    = 0x22B9C0
+D3D_Device                  = 0x22BE60
+D3D_DirtyFlags              = 0x22B9B8
+D3D_IndexData               = 0
+D3D_pDevice                 = 0x22BE58
+D3D_RenderState             = 0x22BBC0
+D3D_SimpleRenderStateEncode = 0x27E8E8
+D3D_Streams                 = 0x22E300
+DSound_StreamVtable         = 0
+DSound_StreamVtable2        = 0
+XPP_GamepadType             = 0x276D14
+XPP_MemoryUnitType          = 0x276C98
+
+# argument locations in API order for functions a link time code generated library compiled with another
+# convention: a register (eax ebx ecx edx esi edi ebp) or "stack" for the next stack slot, which the callee pops
+[abi]
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218D20
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218D2C
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218D38
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218D44
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218D50
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218D5C
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218D68
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218D74
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218D80
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218D8C
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218D98
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218DA4
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218DBA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218DD0
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218DDC
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218DE8
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218DFE
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218E0A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218E20
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218E2A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218E36
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218E5A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218E66
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218E7C
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218E88
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218E9E
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218EAA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218EC3
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218EDC
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218EF5
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218F0E
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218F27
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218F40
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218F59
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218F72
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218F8B
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218FA4
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218FB0
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218FBC
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218FD2
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218FDC
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218FF2
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x218FFC
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219006
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21901C
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219028
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219034
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219051
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21905B
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219067
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219073
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219089
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219095
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2190A1
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2190C5
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2190CF
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2190E0
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21910A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219127
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219133
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21913F
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21914B
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219157
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219163
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21916F
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219185
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219191
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21919D
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2191A9
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2191BF
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2191D5
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2191EB
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219201
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219217
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219294
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21929E
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2192AA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2192CA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2192EA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21930A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21932A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21934A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21936A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21938A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2193AA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2193CA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2193EA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21940A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21942A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21944A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21946A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21948A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2194AA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2194CA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2194EA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21950A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21952A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21954A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21956A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21958A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2195AA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2195CA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2195EA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21960A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21962A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21964A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21966A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21968A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2196AA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2196CA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2196EA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21970A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21972A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21974A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21976A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21978A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2197AA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2197CA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2197EA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21980A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21982A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21984A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21986A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21988A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2198AA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2198CA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2198EA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21990A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21992A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21994A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21996A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21998A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2199AA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2199CA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x2199EA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219A0A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219A2A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219A4A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219A6A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219A8A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219AAA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219ACA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219AEA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219B0A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219B2A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219B4A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219B6A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219B80
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219B8C
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219B98
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219BA4
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219BB0
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219BBC
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219BC8
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219BD4
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219BEC
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219BF8
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219C0E
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219C24
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219C30
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219C3C
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219C48
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219C5E
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219C74
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219C8A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219CA0
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219CAC
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219CB8
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219CC4
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219CD0
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219CDC
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219CE8
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219CF4
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219D00
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219D0C
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219D18
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219D24
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219D30
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219D3C
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219D48
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219D54
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219D60
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219D76
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219D8C
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219DA2
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219DB8
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219DC4
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219DDA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219DEB
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219E0C
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219E45
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219E8A
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219F01
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219F0D
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219F19
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219F23
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219F2D
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219F39
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219F45
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219F51
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219F5D
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219F69
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219F75
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219F86
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219F92
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219F9E
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219FAA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219FB6
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219FCC
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219FD8
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219FE4
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x219FFF
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A026
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A054
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A060
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A06C
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A078
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A084
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A090
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A09C
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A0B2
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A0D0
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A0DC
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A0E8
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A0F4
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A100
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A10C
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A133
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A13F
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A149
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A155
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A161
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A16D
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A189
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A1A5
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A1C1
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A1CD
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A1D9
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A1E5
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A1F1
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A1FD
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A209
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A213
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A274
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A280
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A28C
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A298
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A2A2
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A2AE
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A2BA
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A2EB
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A31C
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A326
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A336
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A367
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A373
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A383
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A38F
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A39B
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A3A7
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A3B3
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A3BF
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A3D2
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A403
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A413
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A41F
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A44F
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A45B
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A467
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A473
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A495
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A4A1
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A4AD
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A4BE
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A4CF
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A4E0
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A4EC
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A4F8
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A504
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A510
+
+[[function]]  # CRT initialiser table 0x2CD034..0x2CD498, reached only through the table
+at = 0x21A51C
+
+[[function]]  # found by guest trap, iteration 1
+at = 0x16C20C
+
+# Widescreen (src/game/widescreen.cpp, research/widescreen.md)
+[[hook]]
+at = 0xA7576
+call = "pon_display_aspect"
+
+[[hook]]
+at = 0x161161
+call = "pon_view_constants"
+
+[[hook]]
+at = 0xA7491
+call = "pon_wide_flag"
+
+# LOCAL (PON) agent/opt: the frame limiter loop head in 0x161208 sleeps on the blank signal instead of spinning
+# (src/game/hooks.cpp pon_frame_wait)
+[[hook]]
+at = 0x161265
+call = "pon_frame_wait"

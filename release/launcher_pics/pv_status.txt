@@ -1,0 +1,15 @@
+render ok 3.1329 2.735 xhallr0 0.491 0.391
+aniso ok 1.1343 1.336 xwinterr0 0.489 0.523
+tex ok 2.2787 2.450 xwinterr0 0.525 0.563
+bloom ok 10.1890 4.175 xhallr0 0.446 0.398
+ao ok 10.5532 3.629 xhotelr0 0.552 0.373
+shafts ok 17.5826 9.477 xofficer0 0.540 0.232
+shstr ok 19.1372 12.380 xofficer0 0.538 0.235
+beams ok 5.6400 2.179 xofficer0 0.483 0.399
+aa none 0.0000 0.000 xbrawlr0 0.27 0.62
+sharpen none 0.0000 0.000 xbrawlr0 0.27 0.62
+grade ok 0.0953 1.485 xlibraryr0 0.631 0.284
+blur ok 3.6254 2.988 xteahouser0 0.482 0.410
+imax ok 25.5777 16.199 c29 0.497 0.499
+dof ok 13.6622 5.577 c29 0.500 0.432
+up ok 0.0644 0.475 xclubr0 0.310 0.325
