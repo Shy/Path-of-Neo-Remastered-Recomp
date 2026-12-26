@@ -674,7 +674,7 @@ std::vector<Page> Pages(bool in_game) {
         feat("Colour grade and motion blur", "F2", "The films' green Matrix tint or deeper shadows; motion blur when the camera turns quickly (F2 while you play).");
         feat("Skip any cutscene or film", "NEW", "Press Start (Options) to skip a film or an in-engine cutscene and carry on playing.", "Play");
         feat("Every level open from the start", "NEW", "Pick any level in the game's own menus, new save or old. No setting needed.");
-        feat("Unlock everything", "NEW", "Every move and combo, movie, making-of, cheat and extra, on a copy of your save folder so your real saves stay as they were. Game page.");
+        feat("Unlock everything", "NEW", "Every move and combo, movie, making-of, cheat and extra, on by default, on a copy of your save folder so your real saves stay as they were. Game page.");
         feat("Carry on from your last checkpoint", "NEW", "Continue a saved game from the last checkpoint you reached, not the start of the level. Game page.");
         feat("Controllers with their own button prompts", "", "Xbox, PlayStation and Switch controllers, each shown with its own buttons; a Modern layout (Focus on LB / L1, cover on LT / L2, fire on RT / R2) and keyboard and mouse. Controls page.");
         feat("DualSense haptics and adaptive triggers", "NEW", "Each gun has its own trigger resistance and kick, and punches and hits land in the grips. Other controllers rumble. Controls page.");

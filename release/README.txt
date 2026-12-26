@@ -44,7 +44,7 @@ YOUR FILES (all inside this folder)
   Saves: hdd\E\UDATA      Settings: settings.toml      Logs: logs\
   Crash dumps: CrashDumps\   (a dump can hold paths from your PC; look before sharing)
   Every level is open from the start.
-  "Unlock everything" plays on a separate copy of your saves.
+  "Unlock everything" is on by default. It plays on a separate copy of your saves.
 
 HD TEXTURE PACK (optional)
   https://github.com/TheRealAfsan/Path-of-Neo-HD-Pack/releases/tag/hd-pack-v1

@@ -26,7 +26,7 @@
 #include "game/levelselect.h"
 
 bool pon_developer_tools = false;  // settings key developer_tools
-bool pon_dev_unlock_all = false;  // settings key dev_unlock_all (only with developer tools)
+bool pon_dev_unlock_all = true;  // LOCAL (PON): settings key dev_unlock_all, on by default
 bool pon_dev_god = false;          // settings are not kept: a new run starts mortal
 
 namespace {
@@ -269,5 +269,5 @@ app::launcher::RegisterRow r_dev("Developer", app::launcher::Toggle("Developer t
 app::launcher::RegisterRow r_dev2("Game", app::launcher::Toggle("Unlock everything", &pon_dev_unlock_all,
     "Every level is already open. This adds every move and combo, the movies, making-of, cheats and extras. Your real saves are never touched: "
     "while this is on the game plays on its own copy of your save folder (games started in this mode are kept there, apart from your real saves). "
-    "Takes effect when you press Play. Off for normal play."));
+    "Takes effect when you press Play. On by default: turn it off to earn moves and extras as you play."));
 }  // namespace
